@@ -59,15 +59,15 @@ _HOME_PAGE = """<!DOCTYPE html>
   <meta charset="UTF-8"/>
   <title>KYC/KYB Daily Digest</title>
   <style>
-    body { font-family: -apple-system, sans-serif; display: flex; align-items: center;
-           justify-content: center; height: 100vh; margin: 0; background: #f5f7fa; }
-    .box { text-align: center; max-width: 480px; padding: 40px; }
-    h1 { color: #1a3c5e; margin-bottom: 8px; }
-    p  { color: #6b7280; margin-bottom: 28px; }
-    form button { background: #0f7ae5; color: #fff; border: none; padding: 14px 32px;
-                  border-radius: 8px; font-size: 1rem; cursor: pointer; }
-    form button:hover { background: #0d6bc9; }
-    .err { color: #dc2626; font-size: 0.85rem; margin-top: 16px; }
+    body {{ font-family: -apple-system, sans-serif; display: flex; align-items: center;
+           justify-content: center; height: 100vh; margin: 0; background: #f5f7fa; }}
+    .box {{ text-align: center; max-width: 480px; padding: 40px; }}
+    h1 {{ color: #1a3c5e; margin-bottom: 8px; }}
+    p  {{ color: #6b7280; margin-bottom: 28px; }}
+    form button {{ background: #0f7ae5; color: #fff; border: none; padding: 14px 32px;
+                  border-radius: 8px; font-size: 1rem; cursor: pointer; }}
+    form button:hover {{ background: #0d6bc9; }}
+    .err {{ color: #dc2626; font-size: 0.85rem; margin-top: 16px; }}
   </style>
 </head>
 <body>
