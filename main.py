@@ -13,6 +13,7 @@ Usage:
   python main.py --text-only        # Print digest to stdout, no file saved
   python main.py --schedule         # Run daily at 07:00 (blocking)
   python main.py --dry-run          # Fetch & filter, skip Claude (for testing)
+  python main.py --mock             # Use built-in sample articles (no internet needed)
 """
 
 import argparse
@@ -24,6 +25,7 @@ from datetime import date
 import schedule
 
 from config import OUTPUT_DIR, ANTHROPIC_API_KEY
+from sources.mock_data import MOCK_ARTICLES
 from sources.rss_feeds import fetch_all_rss
 from sources.hackernews import fetch_hackernews
 from sources.reddit import fetch_all_reddit
@@ -89,12 +91,17 @@ def run_digest(
     send_email: bool = False,
     text_only: bool = False,
     dry_run: bool = False,
+    mock: bool = False,
 ) -> bool:
     """Run the full digest pipeline. Returns True on success."""
     logger.info("Starting KYC/KYB Daily Digest...")
 
     # 1. Fetch
-    raw_articles = fetch_all_articles(hours_back=hours_back)
+    if mock:
+        logger.info("Using mock articles (no internet required)")
+        raw_articles = MOCK_ARTICLES
+    else:
+        raw_articles = fetch_all_articles(hours_back=hours_back)
     if not raw_articles:
         logger.warning("No articles fetched. Check your internet connection and sources.")
         return False
@@ -209,6 +216,10 @@ def main():
         help="Time to run scheduled digest in HH:MM format (default: 07:00)",
     )
     parser.add_argument(
+        "--mock", action="store_true",
+        help="Use built-in sample articles instead of fetching (no internet needed)",
+    )
+    parser.add_argument(
         "--verbose", action="store_true",
         help="Enable debug logging",
     )
@@ -232,6 +243,7 @@ def main():
             send_email=args.email,
             text_only=args.text_only,
             dry_run=args.dry_run,
+            mock=args.mock,
         )
         sys.exit(0 if success else 1)
 
