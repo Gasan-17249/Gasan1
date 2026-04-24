@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KYC/KYB Daily Digest — AI-Powered Compliance Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:       #0B1F3A;
+      --navy-mid:   #1a3c5e;
+      --blue:       #1D6FEB;
+      --blue-hover: #1558C5;
+      --teal:       #00C9A7;
+      --bg:         #F8FAFC;
+      --white:      #FFFFFF;
+      --text:       #0F1923;
+      --text-mid:   #374151;
+      --text-light: #6B7280;
+      --border:     #E2E8F0;
+      --shadow-sm:  0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md:  0 4px 12px rgba(0,0,0,0.08);
+      --shadow-lg:  0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Navigation ─────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(11, 31, 58, 0.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .nav-inner {
+      max-width: 1120px; margin: 0 auto; padding: 0 24px;
+      height: 64px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px; text-decoration: none;
+    }
+    .nav-logo-text {
+      font-size: 1rem; font-weight: 700; color: #fff; letter-spacing: -0.3px;
+    }
+    .nav-logo-text span { color: var(--teal); }
+    .nav-badge {
+      background: rgba(0,201,167,0.12); color: var(--teal);
+      border: 1px solid rgba(0,201,167,0.28); border-radius: 20px;
+      font-size: 0.68rem; font-weight: 700; padding: 3px 10px;
+      text-transform: uppercase; letter-spacing: 0.6px;
+    }
+
+    /* ── Hero ───────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #081629 0%, #0D2B52 55%, #0B1F3A 100%);
+      display: flex; align-items: center;
+      padding-top: 64px; position: relative; overflow: hidden;
+    }
+    .hero-grid-bg {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+    .hero-glow-r {
+      position: absolute; top: 15%; right: -8%; width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(29,111,235,0.18) 0%, transparent 65%);
+      border-radius: 50%; pointer-events: none;
+    }
+    .hero-glow-l {
+      position: absolute; bottom: 5%; left: -5%; width: 420px; height: 420px;
+      background: radial-gradient(circle, rgba(0,201,167,0.12) 0%, transparent 65%);
+      border-radius: 50%; pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1120px; margin: 0 auto; padding: 88px 24px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+      align-items: center; position: relative; z-index: 1;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(29,111,235,0.14); border: 1px solid rgba(29,111,235,0.3);
+      border-radius: 20px; padding: 6px 16px;
+      font-size: 0.72rem; font-weight: 700; color: #93C5FD;
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 22px;
+    }
+    .eyebrow-dot {
+      width: 6px; height: 6px; background: var(--teal); border-radius: 50%;
+      animation: blink 2.2s ease-in-out infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.75); }
+    }
+
+    .hero h1 {
+      font-size: 3.1rem; font-weight: 800; color: #fff;
+      line-height: 1.12; letter-spacing: -1.2px; margin-bottom: 22px;
+    }
+    .hero h1 .gradient-text {
+      background: linear-gradient(120deg, #60A5FA 0%, #00C9A7 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-desc {
+      font-size: 1.05rem; color: #94A3B8; line-height: 1.75;
+      margin-bottom: 38px; max-width: 470px;
+    }
+
+    .hero-form { display: inline; }
+    .hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: linear-gradient(135deg, #1D6FEB 0%, #1558C5 100%);
+      color: #fff; border: none; padding: 15px 30px;
+      border-radius: 10px; font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; transition: all 0.18s;
+      box-shadow: 0 4px 18px rgba(29,111,235,0.45);
+      text-decoration: none; font-family: inherit;
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(29,111,235,0.55);
+    }
+    .btn-primary:active:not(:disabled) { transform: translateY(0); }
+    .btn-primary:disabled {
+      background: #334155; box-shadow: none;
+      cursor: not-allowed; opacity: 0.7;
+    }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: transparent; color: #94A3B8;
+      border: 1px solid rgba(255,255,255,0.13);
+      padding: 15px 22px; border-radius: 10px;
+      font-size: 0.95rem; font-weight: 500;
+      cursor: pointer; transition: all 0.18s; text-decoration: none;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.28); color: #fff; }
+
+    .hero-trust {
+      display: flex; align-items: center; gap: 22px;
+      margin-top: 36px; flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.78rem; color: #475569;
+    }
+    .trust-check {
+      width: 16px; height: 16px; border-radius: 50%;
+      background: rgba(0,201,167,0.15);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    .error-msg {
+      margin-top: 14px; padding: 12px 16px;
+      background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.25);
+      border-radius: 8px; color: #F87171; font-size: 0.85rem;
+    }
+
+    /* ── Hero right: mock digest cards ─────────────────────────── */
+    .hero-visual { position: relative; }
+    .hero-visual-inner { position: relative; }
+
+    .float-pill {
+      position: absolute; top: -18px; right: -10px;
+      background: linear-gradient(135deg, #1D6FEB, #00C9A7);
+      color: #fff; border-radius: 10px; padding: 9px 15px;
+      font-size: 0.72rem; font-weight: 700;
+      box-shadow: 0 6px 24px rgba(29,111,235,0.45);
+      animation: floatY 3.5s ease-in-out infinite;
+      white-space: nowrap; z-index: 2;
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-7px); }
+    }
+
+    .digest-card {
+      background: rgba(255,255,255,0.055);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px; backdrop-filter: blur(10px);
+      padding: 18px 20px; margin-bottom: 10px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .digest-card:hover { transform: translateX(5px); border-color: rgba(255,255,255,0.18); }
+    .digest-card-top {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 9px;
+    }
+    .dc-badge {
+      font-size: 0.65rem; font-weight: 700; padding: 2px 9px;
+      border-radius: 4px; text-transform: uppercase; letter-spacing: 0.3px;
+    }
+    .dc-reg   { background: rgba(251,191,36,0.14);  color: #FBB24B; border: 1px solid rgba(251,191,36,0.3); }
+    .dc-tech  { background: rgba(0,201,167,0.14);   color: #00C9A7; border: 1px solid rgba(0,201,167,0.3); }
+    .dc-fraud { background: rgba(239,68,68,0.14);   color: #F87171; border: 1px solid rgba(239,68,68,0.3); }
+    .dc-time  { font-size: 0.68rem; color: #475569; }
+    .digest-card h4 {
+      font-size: 0.82rem; font-weight: 600; color: #E2E8F0;
+      margin-bottom: 5px; line-height: 1.45;
+    }
+    .digest-card p { font-size: 0.71rem; color: #64748B; line-height: 1.55; }
+    .dc-source {
+      display: flex; align-items: center; gap: 6px; margin-top: 10px;
+    }
+    .dc-dot { width: 5px; height: 5px; border-radius: 50%; }
+    .dc-source span { font-size: 0.67rem; color: #475569; }
+
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-top: 10px;
+    }
+    .h-stat {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 10px; padding: 13px; text-align: center;
+    }
+    .h-stat-num { font-size: 1.45rem; font-weight: 800; color: #fff; }
+    .h-stat-lbl {
+      font-size: 0.62rem; color: #475569;
+      text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px;
+    }
+
+    /* ── Sources strip ──────────────────────────────────────────── */
+    .sources-strip {
+      background: var(--white);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 28px 24px;
+    }
+    .sources-strip-inner {
+      max-width: 1120px; margin: 0 auto;
+      display: flex; align-items: center; gap: 36px; flex-wrap: wrap;
+    }
+    .sources-lbl {
+      font-size: 0.72rem; font-weight: 700; color: var(--text-light);
+      text-transform: uppercase; letter-spacing: 1px; white-space: nowrap;
+    }
+    .sources-row { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+    .source-pill {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.88rem; font-weight: 500; color: var(--text-mid);
+    }
+    .source-icon {
+      width: 30px; height: 30px; border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; font-weight: 800; color: #fff;
+      flex-shrink: 0;
+    }
+
+    /* ── Feature cards ──────────────────────────────────────────── */
+    .features-section { padding: 104px 24px; background: var(--bg); }
+    .section-wrap { max-width: 1120px; margin: 0 auto; }
+
+    .s-eyebrow {
+      font-size: 0.72rem; font-weight: 700; color: var(--blue);
+      text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px;
+    }
+    .s-title {
+      font-size: 2.1rem; font-weight: 800; color: var(--navy);
+      letter-spacing: -0.6px; margin-bottom: 14px; line-height: 1.2;
+    }
+    .s-sub {
+      font-size: 0.98rem; color: var(--text-light);
+      max-width: 510px; margin-bottom: 56px; line-height: 1.7;
+    }
+
+    .feat-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+    }
+    .feat-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px; position: relative; overflow: hidden;
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .feat-card::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--teal));
+      opacity: 0; transition: opacity 0.2s;
+    }
+    .feat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .feat-card:hover::after { opacity: 1; }
+    .feat-icon {
+      width: 46px; height: 46px; border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px;
+    }
+    .ic-blue   { background: #EEF5FF; }
+    .ic-teal   { background: #E6FAF7; }
+    .ic-purple { background: #F2F0FF; }
+    .ic-amber  { background: #FFFBEB; }
+    .feat-card h3 { font-size: 0.98rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .feat-card p  { font-size: 0.858rem; color: var(--text-light); line-height: 1.65; }
+
+    /* ── How it works ───────────────────────────────────────────── */
+    .how-section {
+      padding: 104px 24px; background: var(--navy); position: relative; overflow: hidden;
+    }
+    .how-section::before {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+    .how-section .s-eyebrow { color: var(--teal); }
+    .how-section .s-title   { color: #fff; }
+    .how-section .s-sub     { color: #4B5563; }
+
+    .steps-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+      position: relative; z-index: 1;
+    }
+    .steps-row::before {
+      content: ''; position: absolute;
+      top: 27px; left: calc(16.66% + 27px); right: calc(16.66% + 27px);
+      height: 1px;
+      background: linear-gradient(90deg, rgba(29,111,235,0.45), rgba(0,201,167,0.45));
+    }
+    .step { text-align: center; }
+    .step-num {
+      width: 54px; height: 54px; border-radius: 50%;
+      border: 2px solid rgba(29,111,235,0.4);
+      background: rgba(29,111,235,0.1); color: #93C5FD;
+      font-size: 1.1rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .step h3 { font-size: 0.98rem; font-weight: 700; color: #E2E8F0; margin-bottom: 10px; }
+    .step p   { font-size: 0.862rem; color: #4B5563; line-height: 1.7; }
+
+    /* ── CTA section ────────────────────────────────────────────── */
+    .cta-section { padding: 104px 24px; background: var(--bg); }
+    .cta-box {
+      max-width: 680px; margin: 0 auto;
+      background: linear-gradient(145deg, var(--navy) 0%, #0D2B52 100%);
+      border-radius: 24px; padding: 68px 52px;
+      text-align: center; position: relative; overflow: hidden;
+      box-shadow: 0 20px 60px rgba(11,31,58,0.4);
+    }
+    .cta-box::before {
+      content: ''; position: absolute;
+      top: -50%; right: -15%; width: 420px; height: 420px;
+      background: radial-gradient(circle, rgba(29,111,235,0.2) 0%, transparent 70%);
+    }
+    .cta-box::after {
+      content: ''; position: absolute;
+      bottom: -40%; left: -10%; width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(0,201,167,0.14) 0%, transparent 70%);
+    }
+    .cta-box > * { position: relative; z-index: 1; }
+    .cta-box h2 {
+      font-size: 2rem; font-weight: 800; color: #fff;
+      letter-spacing: -0.5px; margin-bottom: 12px;
+    }
+    .cta-box p {
+      color: #64748B; font-size: 0.94rem; margin-bottom: 34px; line-height: 1.75;
+    }
+
+    /* ── Footer ─────────────────────────────────────────────────── */
+    footer {
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,0.055); padding: 28px 24px;
+    }
+    .footer-inner {
+      max-width: 1120px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 14px;
+    }
+    .footer-copy { font-size: 0.78rem; color: #334155; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a {
+      font-size: 0.78rem; color: #334155; text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: #94A3B8; }
+
+    /* ── Loading overlay ─────────────────────────────────────────── */
+    #overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(8, 18, 38, 0.96);
+      align-items: center; justify-content: center;
+      flex-direction: column; z-index: 999;
+    }
+    .spin-ring {
+      width: 58px; height: 58px;
+      border: 3px solid rgba(29,111,235,0.18);
+      border-top-color: var(--blue);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      margin-bottom: 26px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .overlay-title { font-size: 1.2rem; font-weight: 700; color: #E2E8F0; margin-bottom: 8px; }
+    .overlay-sub   { color: #4B5563; font-size: 0.88rem; text-align: center; max-width: 300px; line-height: 1.65; }
+    .progress-bar-wrap {
+      width: 260px; height: 3px; background: rgba(255,255,255,0.08);
+      border-radius: 2px; margin-top: 28px; overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--teal));
+      border-radius: 2px;
+      animation: progressFill 75s ease-out forwards;
+    }
+    @keyframes progressFill { from { width: 0%; } to { width: 90%; } }
+    .progress-steps {
+      display: flex; gap: 10px; margin-top: 20px;
+    }
+    .pstep {
+      font-size: 0.72rem; color: #334155;
+      padding: 5px 12px; border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.07);
+      transition: all 0.4s;
+    }
+    .pstep.active {
+      color: var(--teal);
+      border-color: rgba(0,201,167,0.3);
+      background: rgba(0,201,167,0.08);
+    }
+
+    /* ── Responsive ─────────────────────────────────────────────── */
+    @media (max-width: 920px) {
+      .hero-inner    { grid-template-columns: 1fr; gap: 48px; }
+      .hero h1       { font-size: 2.4rem; }
+      .feat-grid     { grid-template-columns: 1fr 1fr; }
+      .steps-row     { grid-template-columns: 1fr; }
+      .steps-row::before { display: none; }
+      .cta-box       { padding: 52px 32px; }
+    }
+    @media (max-width: 580px) {
+      .feat-grid     { grid-template-columns: 1fr; }
+      .hero h1       { font-size: 1.9rem; }
+      .s-title       { font-size: 1.7rem; }
+      .cta-box h2    { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ──────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <!-- Logo mark -->
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#1D6FEB"/>
+        <path d="M8 10h16M8 16h10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="24" cy="22" r="4.5" fill="#00C9A7"/>
+        <path d="M22.3 22l1.1 1.1 2.3-2.3" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="nav-logo-text">KYC<span>/KYB</span> Digest</span>
+    </a>
+    <span class="nav-badge">AI-Powered</span>
+  </div>
+</nav>
+
+<!-- ── Hero ────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow-r"></div>
+  <div class="hero-glow-l"></div>
+
+  <div class="hero-inner">
+
+    <!-- Left: copy + CTA -->
+    <div>
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot"></span>
+        Live Intelligence Feed
+      </div>
+
+      <h1>
+        Daily <span class="gradient-text">Compliance</span><br>
+        Intelligence for<br>
+        KYC &amp; KYB Teams
+      </h1>
+
+      <p class="hero-desc">
+        Automatically aggregates and analyzes the latest regulatory updates,
+        fraud alerts, and identity technology news — powered by Claude AI.
+      </p>
+
+      <form class="hero-form" method="post" action="/generate" onsubmit="showLoading()">
+        <div class="hero-actions">
+          <button type="submit" class="btn-primary" id="btn">
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+            Generate Today's Digest
+          </button>
+          <a href="#how-it-works" class="btn-ghost">
+            How it works
+            <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </a>
+        </div>
+      </form>
+
+      {% if error_message %}
+      <div class="error-msg">{{ error_message }}</div>
+      {% endif %}
+
+      <div class="hero-trust">
+        <div class="trust-item">
+          <span class="trust-check">
+            <svg width="9" height="9" fill="none" viewBox="0 0 12 12" stroke="#00C9A7"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2 6l3 3 5-5"/></svg>
+          </span>
+          Multi-source aggregation
+        </div>
+        <div class="trust-item">
+          <span class="trust-check">
+            <svg width="9" height="9" fill="none" viewBox="0 0 12 12" stroke="#00C9A7"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2 6l3 3 5-5"/></svg>
+          </span>
+          AI-ranked by importance
+        </div>
+        <div class="trust-item">
+          <span class="trust-check">
+            <svg width="9" height="9" fill="none" viewBox="0 0 12 12" stroke="#00C9A7"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2 6l3 3 5-5"/></svg>
+          </span>
+          No account required
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: mock digest preview -->
+    <div class="hero-visual">
+      <div class="hero-visual-inner">
+        <div class="float-pill">✦ Today's Brief Ready</div>
+
+        <div class="digest-card">
+          <div class="digest-card-top">
+            <span class="dc-badge dc-reg">Regulatory</span>
+            <span class="dc-time">2h ago</span>
+          </div>
+          <h4>EU Extends AML Directive Scope to Crypto Asset Providers</h4>
+          <p>New amendments expand KYC obligations for exchanges and custodians operating within the European Economic Area.</p>
+          <div class="dc-source">
+            <div class="dc-dot" style="background:#1D6FEB;"></div>
+            <span>Reuters · HIGH IMPORTANCE</span>
+          </div>
+        </div>
+
+        <div class="digest-card">
+          <div class="digest-card-top">
+            <span class="dc-badge dc-tech">Technology</span>
+            <span class="dc-time">4h ago</span>
+          </div>
+          <h4>Biometric Liveness Detection Benchmarks Hit 99.3% Accuracy</h4>
+          <p>New research demonstrates significant advances in deepfake-resistant identity verification systems for onboarding.</p>
+          <div class="dc-source">
+            <div class="dc-dot" style="background:#00C9A7;"></div>
+            <span>HackerNews · MEDIUM IMPORTANCE</span>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="h-stat">
+            <div class="h-stat-num">47</div>
+            <div class="h-stat-lbl">Articles</div>
+          </div>
+          <div class="h-stat">
+            <div class="h-stat-num">12</div>
+            <div class="h-stat-lbl">Regulatory</div>
+          </div>
+          <div class="h-stat">
+            <div class="h-stat-num">3</div>
+            <div class="h-stat-lbl">Sources</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Data Sources Strip ───────────────────────────────────────── -->
+<div class="sources-strip">
+  <div class="sources-strip-inner">
+    <span class="sources-lbl">Data Sources</span>
+    <div class="sources-row">
+      <div class="source-pill">
+        <div class="source-icon" style="background:#E05D2A;">RS</div>
+        RSS Feeds
+      </div>
+      <div class="source-pill">
+        <div class="source-icon" style="background:#FF6600;">HN</div>
+        HackerNews
+      </div>
+      <div class="source-pill">
+        <div class="source-icon" style="background:#FF4500;">RD</div>
+        Reddit
+      </div>
+      <div class="source-pill">
+        <div class="source-icon" style="background:#7C3AED;">AI</div>
+        Claude AI
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Features ─────────────────────────────────────────────────── -->
+<section class="features-section">
+  <div class="section-wrap">
+    <div class="s-eyebrow">What You Get</div>
+    <h2 class="s-title">Everything you need to stay<br>ahead of compliance changes</h2>
+    <p class="s-sub">
+      Our AI engine reads hundreds of sources daily and surfaces only what
+      matters for KYC/KYB professionals.
+    </p>
+
+    <div class="feat-grid">
+
+      <div class="feat-card">
+        <div class="feat-icon ic-blue">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#1D6FEB" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+        </div>
+        <h3>Executive Summary</h3>
+        <p>A concise, AI-written overview of the day's most important developments — written for compliance leaders, not data engineers.</p>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-icon ic-teal">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#00C9A7" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/>
+          </svg>
+        </div>
+        <h3>Regulatory Watch</h3>
+        <p>Dedicated monitoring of enforcement actions, new regulations, and guidance from global regulators including FATF, FinCEN, and FCA.</p>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-icon ic-purple">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#7C3AED" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+          </svg>
+        </div>
+        <h3>Technology Spotlight</h3>
+        <p>Track the latest in identity verification, biometrics, AI-powered screening, and RegTech — curated from developer communities.</p>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-icon ic-amber">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#D97706" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A2 2 0 013 12V7a4 4 0 014-4z"/>
+          </svg>
+        </div>
+        <h3>Smart Categorization</h3>
+        <p>Every article is automatically tagged by category and importance level so you can filter to what matters most for your team.</p>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-icon ic-blue">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#1D6FEB" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+          </svg>
+        </div>
+        <h3>Top Stories Ranking</h3>
+        <p>Claude AI identifies and ranks the top stories by impact, ensuring you never miss a critical development in identity and compliance.</p>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-icon ic-teal">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#00C9A7" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+          </svg>
+        </div>
+        <h3>Multi-Source Aggregation</h3>
+        <p>Pulls from RSS feeds, HackerNews, and Reddit simultaneously — a unified brief from the sources compliance professionals actually read.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── How It Works ──────────────────────────────────────────────── -->
+<section class="how-section" id="how-it-works">
+  <div class="section-wrap" style="position:relative;z-index:1;">
+    <div class="s-eyebrow">How It Works</div>
+    <h2 class="s-title">From raw news to<br>actionable intelligence</h2>
+    <p class="s-sub">Three steps. Under 90 seconds.</p>
+
+    <div class="steps-row">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Aggregate</h3>
+        <p>Our engine scans RSS feeds, HackerNews, and Reddit in parallel — pulling hundreds of articles across KYC, KYB, AML, and fraud topics.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Analyze</h3>
+        <p>Claude AI reads every article, filters for relevance, deduplicates, and categorizes by topic, geography, and importance level.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Brief</h3>
+        <p>A polished, structured digest lands in your browser — complete with an executive summary, ranked top stories, and a full article list.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ───────────────────────────────────────────────────────── -->
+<section class="cta-section">
+  <div class="section-wrap">
+    <div class="cta-box">
+      <h2>Ready for today's brief?</h2>
+      <p>
+        Click below to fetch, analyze, and summarize today's<br>
+        KYC/KYB news in under 90 seconds.
+      </p>
+      <form method="post" action="/generate" onsubmit="showLoading()">
+        <button type="submit" class="btn-primary" id="btn2">
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+          Generate Today's Digest
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ───────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2024 KYC/KYB Daily Digest — Powered by Claude AI</span>
+    <div class="footer-links">
+      <a href="https://github.com/anthropics/anthropic-sdk-python" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="/health">Status</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Loading Overlay ───────────────────────────────────────────── -->
+<div id="overlay">
+  <div class="spin-ring"></div>
+  <div class="overlay-title">Generating your digest…</div>
+  <div class="overlay-sub">Fetching live news and analysing with Claude AI.<br>This takes about 60–90 seconds.</div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progBar"></div></div>
+  <div class="progress-steps">
+    <span class="pstep active" id="ps1">Fetching</span>
+    <span class="pstep" id="ps2">Analyzing</span>
+    <span class="pstep" id="ps3">Formatting</span>
+  </div>
+</div>
+
+<script>
+  function showLoading() {
+    document.getElementById('overlay').style.display = 'flex';
+    ['btn', 'btn2'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.disabled = true;
+    });
+    setTimeout(function() {
+      document.getElementById('ps1').classList.remove('active');
+      document.getElementById('ps2').classList.add('active');
+    }, 12000);
+    setTimeout(function() {
+      document.getElementById('ps2').classList.remove('active');
+      document.getElementById('ps3').classList.add('active');
+    }, 55000);
+  }
+</script>
+
+</body>
+</html>

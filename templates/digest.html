@@ -1,211 +1,520 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>KYC/KYB Daily Digest — {{ date }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #1a3c5e;
-      --accent: #0f7ae5;
-      --bg: #f5f7fa;
-      --card: #ffffff;
-      --text: #1e2329;
-      --muted: #6b7280;
-      --border: #e2e8f0;
-      --high: #dc2626;
-      --medium: #d97706;
-      --low: #16a34a;
+      --navy:      #0B1F3A;
+      --navy-mid:  #1a3c5e;
+      --blue:      #1D6FEB;
+      --teal:      #00C9A7;
+      --bg:        #F0F4F8;
+      --card:      #FFFFFF;
+      --text:      #0F1923;
+      --text-mid:  #374151;
+      --muted:     #6B7280;
+      --border:    #E2E8F0;
+      --high:      #DC2626;
+      --medium:    #D97706;
+      --low:       #16A34A;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.07);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-           background: var(--bg); color: var(--text); line-height: 1.6; }
 
-    .wrapper { max-width: 860px; margin: 0 auto; padding: 24px 16px; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg); color: var(--text);
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
 
-    /* Header */
-    .header { background: var(--primary); color: #fff; border-radius: 12px;
-              padding: 32px 40px; margin-bottom: 28px; }
-    .header h1 { font-size: 1.8rem; font-weight: 700; letter-spacing: -0.5px; }
-    .header .subtitle { color: #a8c0db; margin-top: 6px; font-size: 0.95rem; }
-    .header .stats { display: flex; gap: 24px; margin-top: 20px; flex-wrap: wrap; }
-    .header .stat { background: rgba(255,255,255,0.1); border-radius: 8px;
-                    padding: 10px 16px; text-align: center; }
-    .header .stat-num { font-size: 1.5rem; font-weight: 700; }
-    .header .stat-label { font-size: 0.75rem; color: #a8c0db; text-transform: uppercase;
-                          letter-spacing: 0.5px; }
+    /* ── Layout ─────────────────────────────────────────────────── */
+    .wrapper { max-width: 880px; margin: 0 auto; padding: 28px 16px 60px; }
 
-    /* Section */
-    .section { background: var(--card); border-radius: 12px; padding: 28px 32px;
-               margin-bottom: 20px; border: 1px solid var(--border); }
-    .section-title { font-size: 1.1rem; font-weight: 700; color: var(--primary);
-                     margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--border); }
+    /* ── Header ─────────────────────────────────────────────────── */
+    .digest-header {
+      background: linear-gradient(145deg, #081629 0%, #0D2B52 60%, #0B1F3A 100%);
+      border-radius: 18px; padding: 40px 44px 36px; margin-bottom: 24px;
+      position: relative; overflow: hidden;
+    }
+    .digest-header::before {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .digest-header::after {
+      content: ''; position: absolute;
+      top: -40%; right: -10%; width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(29,111,235,0.18) 0%, transparent 65%);
+      border-radius: 50%; pointer-events: none;
+    }
+    .digest-header > * { position: relative; z-index: 1; }
 
-    /* Executive Summary */
-    .exec-summary p { margin-bottom: 12px; color: var(--text); }
+    .header-top {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 10px;
+    }
+    .header-brand {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 9px;
+      background: rgba(29,111,235,0.25); display: flex;
+      align-items: center; justify-content: center;
+    }
+    .header-brand-name {
+      font-size: 0.8rem; font-weight: 700; color: #93C5FD;
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+    .header-date-pill {
+      background: rgba(0,201,167,0.14); color: var(--teal);
+      border: 1px solid rgba(0,201,167,0.28); border-radius: 20px;
+      font-size: 0.72rem; font-weight: 700; padding: 4px 14px;
+      text-transform: uppercase; letter-spacing: 0.6px; white-space: nowrap;
+    }
 
-    /* Themes */
-    .themes-list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-    .theme-tag { background: #e0edfb; color: var(--accent); border-radius: 20px;
-                 padding: 4px 14px; font-size: 0.85rem; font-weight: 500; }
+    .digest-header h1 {
+      font-size: 2.1rem; font-weight: 800; color: #fff;
+      letter-spacing: -0.8px; margin-bottom: 6px; line-height: 1.15;
+    }
+    .header-sub {
+      font-size: 0.88rem; color: #4B5563; margin-bottom: 28px;
+    }
 
-    /* Top stories */
-    .top-story { display: flex; gap: 16px; padding: 16px 0;
-                 border-bottom: 1px solid var(--border); }
-    .top-story:last-child { border-bottom: none; padding-bottom: 0; }
-    .top-story-num { background: var(--accent); color: #fff; border-radius: 50%;
-                     width: 28px; height: 28px; display: flex; align-items: center;
-                     justify-content: center; font-size: 0.85rem; font-weight: 700;
-                     flex-shrink: 0; margin-top: 2px; }
-    .top-story-body h3 { font-size: 0.95rem; font-weight: 600; }
-    .top-story-body h3 a { color: var(--primary); text-decoration: none; }
-    .top-story-body h3 a:hover { text-decoration: underline; }
-    .top-story-body .meta { font-size: 0.8rem; color: var(--muted); margin: 4px 0; }
-    .top-story-body p { font-size: 0.88rem; color: #374151; margin-top: 4px; }
+    /* Stat row */
+    .stat-row { display: flex; gap: 14px; flex-wrap: wrap; }
+    .stat-card {
+      flex: 1; min-width: 110px;
+      background: rgba(255,255,255,0.055);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 16px 20px;
+    }
+    .stat-card-num { font-size: 1.9rem; font-weight: 800; color: #fff; line-height: 1; }
+    .stat-card-lbl {
+      font-size: 0.68rem; color: #4B5563;
+      text-transform: uppercase; letter-spacing: 0.5px; margin-top: 5px;
+    }
+    .stat-accent-blue { border-top: 3px solid var(--blue); }
+    .stat-accent-teal { border-top: 3px solid var(--teal); }
+    .stat-accent-amber { border-top: 3px solid #F59E0B; }
+    .stat-accent-red   { border-top: 3px solid #EF4444; }
 
-    /* Category sections */
-    .cat-group { margin-bottom: 24px; }
-    .cat-title { font-size: 0.9rem; font-weight: 700; text-transform: uppercase;
-                 letter-spacing: 0.5px; color: var(--muted); margin-bottom: 12px; }
-    .article-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
-    .article-item:last-child { border-bottom: none; }
-    .article-item h3 { font-size: 0.92rem; font-weight: 600; }
-    .article-item h3 a { color: var(--primary); text-decoration: none; }
-    .article-item h3 a:hover { text-decoration: underline; }
-    .article-meta { display: flex; flex-wrap: wrap; align-items: center;
-                    gap: 8px; margin: 4px 0; }
-    .badge-source { font-size: 0.75rem; background: #f1f5f9; color: #475569;
-                    border-radius: 4px; padding: 2px 8px; }
-    .badge-imp { font-size: 0.72rem; border-radius: 4px; padding: 2px 8px;
-                 font-weight: 600; text-transform: uppercase; }
-    .badge-imp.high { background: #fee2e2; color: var(--high); }
-    .badge-imp.medium { background: #fef3c7; color: var(--medium); }
-    .badge-imp.low { background: #dcfce7; color: var(--low); }
-    .article-summary { font-size: 0.85rem; color: #4b5563; margin-top: 4px; }
-    .why-matters { font-size: 0.82rem; color: #6b7280; margin-top: 4px;
-                   font-style: italic; }
+    /* ── Section nav (jump links) ───────────────────────────────── */
+    .section-nav {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 20px; margin-bottom: 24px;
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .section-nav-label {
+      font-size: 0.72rem; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.8px; margin-right: 6px;
+    }
+    .nav-link {
+      font-size: 0.78rem; color: var(--blue); text-decoration: none;
+      padding: 4px 11px; border-radius: 6px; transition: background 0.15s;
+      font-weight: 500;
+    }
+    .nav-link:hover { background: #EEF5FF; }
 
-    /* Spotlight boxes */
-    .spotlight { border-left: 4px solid var(--accent); padding: 16px 20px;
-                 background: #f0f7ff; border-radius: 0 8px 8px 0; }
-    .spotlight p { font-size: 0.9rem; color: #1e40af; }
+    /* ── Section cards ──────────────────────────────────────────── */
+    .section-card {
+      background: var(--card); border-radius: 14px; padding: 30px 34px;
+      margin-bottom: 18px; border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .section-card:hover { box-shadow: var(--shadow-md); }
 
-    /* Footer */
-    .footer { text-align: center; color: var(--muted); font-size: 0.8rem;
-              padding: 20px 0; }
-    .footer a { color: var(--accent); text-decoration: none; }
+    .section-header {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 20px; padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-icon {
+      width: 34px; height: 34px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .si-blue   { background: #EEF5FF; }
+    .si-teal   { background: #E6FAF7; }
+    .si-purple { background: #F2F0FF; }
+    .si-amber  { background: #FFFBEB; }
+    .si-red    { background: #FEF2F2; }
+    .section-title-text {
+      font-size: 1rem; font-weight: 700; color: var(--navy);
+    }
+    .section-count {
+      margin-left: auto;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 20px; font-size: 0.72rem; font-weight: 600;
+      color: var(--muted); padding: 2px 10px;
+    }
+
+    /* ── Executive Summary ──────────────────────────────────────── */
+    .exec-para { color: var(--text-mid); margin-bottom: 12px; font-size: 0.92rem; line-height: 1.75; }
+    .exec-para:last-child { margin-bottom: 0; }
+
+    /* ── Key Themes ─────────────────────────────────────────────── */
+    .themes-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .theme-chip {
+      background: #EEF5FF; color: var(--blue);
+      border: 1px solid rgba(29,111,235,0.2);
+      border-radius: 20px; padding: 5px 14px;
+      font-size: 0.82rem; font-weight: 500;
+    }
+
+    /* ── Top Stories ────────────────────────────────────────────── */
+    .story-item {
+      display: flex; gap: 16px;
+      padding: 18px 0; border-bottom: 1px solid var(--border);
+    }
+    .story-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .story-rank {
+      background: linear-gradient(135deg, var(--blue), #1558C5);
+      color: #fff; border-radius: 50%;
+      width: 30px; height: 30px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; font-weight: 800; margin-top: 2px;
+      box-shadow: 0 2px 8px rgba(29,111,235,0.35);
+    }
+    .story-body {}
+    .story-body h3 { font-size: 0.94rem; font-weight: 600; margin-bottom: 4px; }
+    .story-body h3 a {
+      color: var(--navy); text-decoration: none;
+      transition: color 0.15s;
+    }
+    .story-body h3 a:hover { color: var(--blue); }
+    .story-meta {
+      font-size: 0.78rem; color: var(--muted); margin-bottom: 6px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .story-meta-dot { width: 3px; height: 3px; background: var(--border); border-radius: 50%; }
+    .story-summary { font-size: 0.86rem; color: var(--text-mid); line-height: 1.65; }
+
+    /* ── Spotlight (Reg Watch / Tech Spotlight) ─────────────────── */
+    .spotlight-box {
+      background: linear-gradient(135deg, #EEF5FF 0%, #E6FAF7 100%);
+      border: 1px solid rgba(29,111,235,0.18);
+      border-left: 4px solid var(--blue);
+      border-radius: 0 10px 10px 0; padding: 18px 22px;
+    }
+    .spotlight-box p { font-size: 0.9rem; color: #1E40AF; line-height: 1.7; }
+
+    /* ── Category Groups ────────────────────────────────────────── */
+    .cat-group { margin-bottom: 28px; }
+    .cat-group:last-child { margin-bottom: 0; }
+    .cat-header {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 12px;
+    }
+    .cat-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .cat-name {
+      font-size: 0.78rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted);
+    }
+    .cat-sep {
+      flex: 1; height: 1px; background: var(--border); margin-left: 4px;
+    }
+
+    /* Article item */
+    .article-item {
+      padding: 14px 0; border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+    .article-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .article-item h3 { font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
+    .article-item h3 a {
+      color: var(--navy); text-decoration: none; transition: color 0.15s;
+    }
+    .article-item h3 a:hover { color: var(--blue); }
+
+    .article-meta-row {
+      display: flex; flex-wrap: wrap; align-items: center;
+      gap: 6px; margin-bottom: 6px;
+    }
+    .badge-source {
+      font-size: 0.72rem; background: #F1F5F9; color: #475569;
+      border-radius: 5px; padding: 2px 9px; font-weight: 500;
+    }
+    .badge-imp {
+      font-size: 0.68rem; border-radius: 5px; padding: 2px 8px;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px;
+    }
+    .badge-imp.high   { background: #FEE2E2; color: var(--high); }
+    .badge-imp.medium { background: #FEF3C7; color: var(--medium); }
+    .badge-imp.low    { background: #DCFCE7; color: var(--low); }
+    .badge-imp.unknown { background: #F1F5F9; color: var(--muted); }
+    .badge-time { font-size: 0.72rem; color: #94A3B8; }
+
+    .article-summary { font-size: 0.84rem; color: #4B5563; line-height: 1.6; }
+    .why-matters {
+      font-size: 0.8rem; color: var(--muted); margin-top: 5px;
+      font-style: italic; padding-left: 10px;
+      border-left: 2px solid var(--border);
+    }
+    .why-matters strong { font-style: normal; color: #6B7280; }
+
+    /* ── Back to top ────────────────────────────────────────────── */
+    .back-top {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.8rem; color: var(--blue); text-decoration: none;
+      padding: 6px 14px; border-radius: 8px;
+      border: 1px solid rgba(29,111,235,0.25);
+      background: #EEF5FF; margin-top: 8px;
+      transition: all 0.15s;
+    }
+    .back-top:hover { background: #DBEAFE; }
+
+    /* ── Footer ─────────────────────────────────────────────────── */
+    .digest-footer {
+      text-align: center; padding: 28px 0 0;
+      border-top: 1px solid var(--border); margin-top: 8px;
+    }
+    .digest-footer p { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+    .digest-footer a { color: var(--blue); text-decoration: none; }
+    .digest-footer a:hover { text-decoration: underline; }
+
+    .home-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--navy); color: #fff;
+      border: none; padding: 10px 22px; border-radius: 8px;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer;
+      text-decoration: none; margin-top: 16px;
+      transition: background 0.18s;
+    }
+    .home-btn:hover { background: var(--navy-mid); }
+
+    /* ── Responsive ─────────────────────────────────────────────── */
+    @media (max-width: 640px) {
+      .digest-header   { padding: 28px 22px; }
+      .digest-header h1 { font-size: 1.6rem; }
+      .section-card    { padding: 22px 18px; }
+      .stat-row        { gap: 10px; }
+      .story-item      { flex-direction: column; gap: 8px; }
+    }
   </style>
 </head>
-<body>
+<body id="top">
 <div class="wrapper">
 
-  <!-- Header -->
-  <div class="header">
-    <h1>KYC &amp; KYB Daily Digest</h1>
-    <div class="subtitle">{{ date }} &nbsp;·&nbsp; Powered by Claude AI</div>
-    <div class="stats">
-      <div class="stat">
-        <div class="stat-num">{{ stats.total_articles }}</div>
-        <div class="stat-label">Articles</div>
+  <!-- ── Header ──────────────────────────────────────────────────── -->
+  <div class="digest-header">
+    <div class="header-top">
+      <div class="header-brand">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+        </div>
+        <span class="header-brand-name">KYC/KYB Daily Digest</span>
       </div>
-      <div class="stat">
-        <div class="stat-num">{{ stats.regulatory_count }}</div>
-        <div class="stat-label">Regulatory</div>
+      <span class="header-date-pill">{{ date }}</span>
+    </div>
+
+    <h1>Compliance Intelligence Brief</h1>
+    <p class="header-sub">Generated {{ generated_at }} &nbsp;·&nbsp; Powered by Claude AI</p>
+
+    <div class="stat-row">
+      <div class="stat-card stat-accent-blue">
+        <div class="stat-card-num">{{ stats.total_articles }}</div>
+        <div class="stat-card-lbl">Total Articles</div>
       </div>
-      <div class="stat">
-        <div class="stat-num">{{ stats.technology_count }}</div>
-        <div class="stat-label">Technology</div>
+      <div class="stat-card stat-accent-teal">
+        <div class="stat-card-num">{{ stats.regulatory_count }}</div>
+        <div class="stat-card-lbl">Regulatory</div>
       </div>
-      <div class="stat">
-        <div class="stat-num">{{ stats.fraud_count }}</div>
-        <div class="stat-label">Fraud &amp; Crime</div>
+      <div class="stat-card stat-accent-amber">
+        <div class="stat-card-num">{{ stats.technology_count }}</div>
+        <div class="stat-card-lbl">Technology</div>
+      </div>
+      <div class="stat-card stat-accent-red">
+        <div class="stat-card-num">{{ stats.fraud_count }}</div>
+        <div class="stat-card-lbl">Fraud &amp; Crime</div>
       </div>
     </div>
   </div>
 
-  <!-- Executive Summary -->
-  <div class="section exec-summary">
-    <div class="section-title">Executive Summary</div>
+  <!-- ── Jump Navigation ─────────────────────────────────────────── -->
+  <div class="section-nav">
+    <span class="section-nav-label">Jump to</span>
+    {% if executive_summary_paragraphs %}<a href="#exec-summary" class="nav-link">Summary</a>{% endif %}
+    {% if key_themes %}<a href="#key-themes" class="nav-link">Themes</a>{% endif %}
+    {% if top_stories %}<a href="#top-stories" class="nav-link">Top Stories</a>{% endif %}
+    {% if regulatory_watch and regulatory_watch != "N/A" %}<a href="#reg-watch" class="nav-link">Regulatory</a>{% endif %}
+    {% if technology_spotlight and technology_spotlight != "N/A" %}<a href="#tech-spot" class="nav-link">Technology</a>{% endif %}
+    {% if articles_by_category %}<a href="#all-articles" class="nav-link">All Articles</a>{% endif %}
+  </div>
+
+  <!-- ── Executive Summary ───────────────────────────────────────── -->
+  {% if executive_summary_paragraphs %}
+  <div class="section-card" id="exec-summary">
+    <div class="section-header">
+      <div class="section-icon si-blue">
+        <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="#1D6FEB" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+        </svg>
+      </div>
+      <span class="section-title-text">Executive Summary</span>
+    </div>
     {% for para in executive_summary_paragraphs %}
-    <p>{{ para }}</p>
+    <p class="exec-para">{{ para }}</p>
     {% endfor %}
-  </div>
-
-  <!-- Key Themes -->
-  {% if key_themes %}
-  <div class="section">
-    <div class="section-title">Key Themes Today</div>
-    <ul class="themes-list">
-      {% for theme in key_themes %}
-      <li class="theme-tag">{{ theme }}</li>
-      {% endfor %}
-    </ul>
   </div>
   {% endif %}
 
-  <!-- Top Stories -->
+  <!-- ── Key Themes ──────────────────────────────────────────────── -->
+  {% if key_themes %}
+  <div class="section-card" id="key-themes">
+    <div class="section-header">
+      <div class="section-icon si-teal">
+        <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="#00C9A7" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A2 2 0 013 12V7a4 4 0 014-4z"/>
+        </svg>
+      </div>
+      <span class="section-title-text">Key Themes Today</span>
+      <span class="section-count">{{ key_themes | length }}</span>
+    </div>
+    <div class="themes-wrap">
+      {% for theme in key_themes %}
+      <span class="theme-chip">{{ theme }}</span>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- ── Top Stories ─────────────────────────────────────────────── -->
   {% if top_stories %}
-  <div class="section">
-    <div class="section-title">Top Stories</div>
+  <div class="section-card" id="top-stories">
+    <div class="section-header">
+      <div class="section-icon si-purple">
+        <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="#7C3AED" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+        </svg>
+      </div>
+      <span class="section-title-text">Top Stories</span>
+      <span class="section-count">{{ top_stories | length }}</span>
+    </div>
     {% for i, article in top_stories %}
-    <div class="top-story">
-      <div class="top-story-num">{{ loop.index }}</div>
-      <div class="top-story-body">
-        <h3><a href="{{ article.url }}" target="_blank" rel="noopener">{{ article.title }}</a></h3>
-        <div class="meta">{{ article.source }} &nbsp;·&nbsp; {{ article.published_at | format_date }}</div>
-        <p>{{ article.ai_summary or article.summary or "" }}</p>
+    <div class="story-item">
+      <div class="story-rank">{{ loop.index }}</div>
+      <div class="story-body">
+        <h3><a href="{{ article.url }}" target="_blank" rel="noopener noreferrer">{{ article.title }}</a></h3>
+        <div class="story-meta">
+          <span>{{ article.source }}</span>
+          <span class="story-meta-dot"></span>
+          <span>{{ article.published_at | format_date }}</span>
+        </div>
+        {% if article.ai_summary or article.summary %}
+        <p class="story-summary">{{ article.ai_summary or article.summary }}</p>
+        {% endif %}
       </div>
     </div>
     {% endfor %}
   </div>
   {% endif %}
 
-  <!-- Regulatory Watch -->
+  <!-- ── Regulatory Watch ────────────────────────────────────────── -->
   {% if regulatory_watch and regulatory_watch != "N/A" %}
-  <div class="section">
-    <div class="section-title">Regulatory Watch</div>
-    <div class="spotlight"><p>{{ regulatory_watch }}</p></div>
+  <div class="section-card" id="reg-watch">
+    <div class="section-header">
+      <div class="section-icon si-amber">
+        <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="#D97706" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/>
+        </svg>
+      </div>
+      <span class="section-title-text">Regulatory Watch</span>
+    </div>
+    <div class="spotlight-box">
+      <p>{{ regulatory_watch }}</p>
+    </div>
   </div>
   {% endif %}
 
-  <!-- Technology Spotlight -->
+  <!-- ── Technology Spotlight ────────────────────────────────────── -->
   {% if technology_spotlight and technology_spotlight != "N/A" %}
-  <div class="section">
-    <div class="section-title">Technology Spotlight</div>
-    <div class="spotlight"><p>{{ technology_spotlight }}</p></div>
+  <div class="section-card" id="tech-spot">
+    <div class="section-header">
+      <div class="section-icon si-teal">
+        <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="#00C9A7" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+        </svg>
+      </div>
+      <span class="section-title-text">Technology Spotlight</span>
+    </div>
+    <div class="spotlight-box" style="border-left-color:var(--teal); background:linear-gradient(135deg,#E6FAF7,#EEF5FF);">
+      <p style="color:#065F46;">{{ technology_spotlight }}</p>
+    </div>
   </div>
   {% endif %}
 
-  <!-- All Articles by Category -->
-  <div class="section">
-    <div class="section-title">All Articles by Category</div>
+  <!-- ── All Articles by Category ────────────────────────────────── -->
+  {% if articles_by_category %}
+  <div class="section-card" id="all-articles">
+    <div class="section-header">
+      <div class="section-icon si-blue">
+        <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="#1D6FEB" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/>
+        </svg>
+      </div>
+      <span class="section-title-text">All Articles by Category</span>
+      <span class="section-count">{{ stats.total_articles }}</span>
+    </div>
+
     {% for category, articles_in_cat in articles_by_category.items() %}
     <div class="cat-group">
-      <div class="cat-title">{{ category }}</div>
+      <div class="cat-header">
+        <div class="cat-dot" style="background:var(--blue);"></div>
+        <span class="cat-name">{{ category }}</span>
+        <div class="cat-sep"></div>
+        <span style="font-size:0.72rem;color:var(--muted);white-space:nowrap;margin-left:8px;">{{ articles_in_cat | length }} articles</span>
+      </div>
+
       {% for article, info in articles_in_cat %}
       <div class="article-item">
-        <h3><a href="{{ article.url }}" target="_blank" rel="noopener">{{ article.title }}</a></h3>
-        <div class="article-meta">
+        <h3><a href="{{ article.url }}" target="_blank" rel="noopener noreferrer">{{ article.title }}</a></h3>
+        <div class="article-meta-row">
           <span class="badge-source">{{ article.source }}</span>
-          <span class="badge-imp {{ info.importance | lower }}">{{ info.importance }}</span>
-          <span style="font-size:0.75rem;color:#94a3b8;">{{ article.published_at | format_date }}</span>
+          <span class="badge-imp {{ info.importance | lower if info.importance else 'unknown' }}">{{ info.importance or 'Unknown' }}</span>
+          <span class="badge-time">{{ article.published_at | format_date }}</span>
         </div>
         {% if info.one_line_summary %}
-        <div class="article-summary">{{ info.one_line_summary }}</div>
+        <p class="article-summary">{{ info.one_line_summary }}</p>
         {% endif %}
         {% if info.why_it_matters %}
-        <div class="why-matters">Why it matters: {{ info.why_it_matters }}</div>
+        <p class="why-matters"><strong>Why it matters:</strong> {{ info.why_it_matters }}</p>
         {% endif %}
       </div>
       {% endfor %}
     </div>
     {% endfor %}
-  </div>
 
-  <div class="footer">
-    Generated on {{ generated_at }} &nbsp;·&nbsp;
-    KYC/KYB Daily Digest &nbsp;·&nbsp;
-    <a href="https://github.com/anthropics/anthropic-sdk-python">Powered by Claude API</a>
+    <a href="#top" class="back-top">
+      <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/>
+      </svg>
+      Back to top
+    </a>
+  </div>
+  {% endif %}
+
+  <!-- ── Footer ──────────────────────────────────────────────────── -->
+  <div class="digest-footer">
+    <p>Generated {{ generated_at }} &nbsp;·&nbsp; KYC/KYB Daily Digest</p>
+    <p><a href="https://github.com/anthropics/anthropic-sdk-python" target="_blank" rel="noopener noreferrer">Powered by Claude API</a></p>
+    <a href="/" class="home-btn">
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+      </svg>
+      Generate New Digest
+    </a>
   </div>
 
 </div>
